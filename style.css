@@ -1,0 +1,403 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+
+    background: linear-gradient(
+        135deg,
+        #ffe4ed,
+        #fff1f5,
+        #f8e7ff
+    );
+
+    font-family: 'Segoe UI', sans-serif;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND HEARTS */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -30px;
+    opacity: 0.6;
+    animation: floatUp 7s linear forwards;
+}
+
+/* WEBSITE */
+
+.website {
+    width: 100%;
+    max-width: 460px;
+    padding: 15px;
+    position: relative;
+    z-index: 2;
+}
+
+/* PROGRESS */
+
+.progress {
+    width: 100%;
+    height: 5px;
+    background: #f5cbdc;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.progress-bar {
+    width: 16.66%;
+    height: 100%;
+    background: #dc80a7;
+    border-radius: 20px;
+    transition: width 0.5s ease;
+}
+
+/* PAGE */
+
+.page {
+    display: none;
+    min-height: 570px;
+    padding: 35px 25px;
+
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid white;
+    border-radius: 28px;
+
+    text-align: center;
+
+    box-shadow: 0 15px 45px rgba(190, 110, 145, 0.15);
+}
+
+.page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    animation: pageAppear 0.6s ease;
+}
+
+/* HEADER */
+
+.top-label {
+    color: #cf7e9f;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 22px;
+}
+
+/* CONTENT */
+
+.illustration {
+    font-size: 65px;
+    margin-bottom: 18px;
+    animation: floating 2.5s ease-in-out infinite;
+}
+
+.small-title {
+    color: #d98eaa;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    color: #c95d89;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.description {
+    max-width: 310px;
+    color: #806776;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* PHOTO */
+
+.photo-frame {
+    width: 190px;
+    margin: 22px auto;
+    padding: 9px 9px 15px;
+
+    background: white;
+    border-radius: 12px;
+
+    box-shadow: 0 5px 20px rgba(180, 100, 140, 0.15);
+    transform: rotate(-2deg);
+}
+
+.ade-photo {
+    display: block;
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.photo-frame p {
+    color: #c47799;
+    font-size: 12px;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+/* STICKER */
+
+.sticker {
+    font-size: 24px;
+    margin-top: 22px;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+
+button {
+    border: none;
+    border-radius: 30px;
+
+    background: #df85a9;
+    color: white;
+
+    padding: 14px 28px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c95d89;
+    transform: translateY(-3px);
+}
+
+button:active {
+    transform: scale(0.96);
+}
+
+#restartButton {
+    background: #bd83c9;
+}
+
+/* FINAL HEART */
+
+.heart-name {
+    width: 180px;
+    height: 180px;
+    position: relative;
+    margin: 35px 0 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #ed9fbc;
+    transform: rotate(-45deg);
+    box-shadow: 0 8px 30px rgba(220, 100, 150, 0.2);
+
+    animation: heartbeat 1.5s infinite;
+}
+
+.heart-name::before,
+.heart-name::after {
+    content: "";
+    width: 180px;
+    height: 180px;
+    position: absolute;
+    border-radius: 50%;
+    background: #ed9fbc;
+}
+
+.heart-name::before {
+    top: -90px;
+    left: 0;
+}
+
+.heart-name::after {
+    top: 0;
+    left: 90px;
+}
+
+.heart-name span {
+    position: relative;
+    z-index: 2;
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    transform: rotate(45deg);
+    text-shadow: 0 2px 5px rgba(160, 70, 110, 0.2);
+}
+
+.final-title {
+    margin-top: 15px;
+}
+
+/* PAGE NUMBER */
+
+.page-number {
+    color: #c69aaf;
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: #bd8da5;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+/* ANIMATIONS */
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        scale: 1;
+    }
+
+    50% {
+        scale: 1.07;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .website {
+        padding: 5px;
+    }
+
+    .page {
+        min-height: 570px;
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    .description {
+        font-size: 13px;
+    }
+
+    .photo-frame {
+        width: 175px;
+    }
+
+    .ade-photo {
+        height: 170px;
+    }
+}
+
+/* ANIMASI HATI AENII */
+
+#aeniiCanvas {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 20px auto;
+    background: transparent;
+    border-radius: 18px;
+}
+/* FIX LAYOUT PORTRAIT */
+.page {
+    width: 100%;
+    max-width: 430px;
+    min-height: 600px;
+    margin: 20px auto;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 30px 22px;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.page img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+#aeniiCanvas {
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 20px auto;
+}
+
+@media (max-width: 600px) {
+    .container {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .page {
+        width: 100%;
+        min-height: 600px;
+        padding: 25px 18px;
+    }
+}
